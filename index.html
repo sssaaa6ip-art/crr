@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electrical Circuits Summary - ملخص الدوائر الكهربائية</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1a1a2e;
+            line-height: 1.7;
+            color: #1a1a2e;
+            padding: 15px;
+        }
+
+        .page {
+            max-width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto 20px;
+            background: #ffffff;
+            padding: 20mm 25mm;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.4);
+            border-radius: 8px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0f3460 0%, #16213e 50%, #0f3460 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border: 3px solid #e94560;
+        }
+
+        .header h1 {
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .header h2 {
+            font-size: 22px;
+            font-weight: 700;
+            opacity: 0.98;
+        }
+
+        .header p {
+            font-size: 16px;
+            margin-top: 12px;
+            opacity: 0.92;
+            font-weight: 500;
+        }
+
+        .lecture {
+            background: #ffffff;
+            margin-bottom: 22px;
+            padding: 22px;
+            border-radius: 10px;
+            border: 2px solid #0f3460;
+            border-left: 7px solid #e94560;
+        }
+
+        .lecture-title {
+            background: linear-gradient(135deg, #0f3460, #16213e);
+            color: white;
+            padding: 14px 20px;
+            margin: -22px -22px 18px -22px;
+            border-radius: 8px 8px 0 0;
+            font-weight: 700;
+        }
+
+        .lecture-title .en { font-size: 19px; display: block; }
+        .lecture-title .ar { font-size: 17px; display: block; margin-top: 4px; direction: rtl; }
+
+        .section {
+            margin: 18px 0;
+            padding: 16px;
+            background: #f8f9fc;
+            border-radius: 8px;
+            border-left: 5px solid #0f3460;
+        }
+
+        .section h3 {
+            color: #0f3460;
+            margin-bottom: 14px;
+            font-size: 18px;
+            font-weight: 700;
+            border-bottom: 2px solid #e94560;
+            padding-bottom: 8px;
+        }
+
+        .text-bi {
+            margin: 10px 0;
+            padding: 12px 15px;
+            background: white;
+            border-radius: 6px;
+            border: 1.5px solid #d0d5e0;
+            font-weight: 600;
+        }
+
+        .text-bi .en {
+            color: #0f3460;
+            font-size: 15px;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .text-bi .ar {
+            color: #16213e;
+            direction: rtl;
+            text-align: right;
+            font-size: 16px;
+            font-family: 'Traditional Arabic', 'Segoe UI', Arial, sans-serif;
+            display: block;
+            font-weight: 600;
+        }
+
+        .formula-box {
+            background: linear-gradient(135deg, #fff8e6, #ffecb3);
+            padding: 18px 20px;
+            margin: 14px 0;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 19px;
+            font-weight: 800;
+            color: #5d4037;
+            border: 2.5px solid #ffc107;
+            font-family: 'Courier New', monospace;
+            line-height: 2;
+        }
+
+        .formula-title {
+            font-size: 15px;
+            color: #0f3460;
+            margin-bottom: 8px;
+            font-weight: 700;
+            display: block;
+        }
+
+        .circuit-box {
+            background: white;
+            padding: 18px;
+            margin: 16px 0;
+            border-radius: 8px;
+            text-align: center;
+            border: 2.5px solid #0f3460;
+            overflow-x: auto;
+        }
+
+        .circuit-svg {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 14px 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            font-size: 14px;
+        }
+
+        th {
+            background: linear-gradient(135deg, #0f3460, #16213e);
+            color: white;
+            padding: 13px 12px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        td {
+            padding: 11px 12px;
+            border-bottom: 1px solid #e0e4ec;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) { background: #f8f9fc; }
+        tr:hover { background: #e8ecf5; }
+
+        .example-box {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            padding: 16px;
+            margin: 14px 0;
+            border-radius: 8px;
+            border-left: 5px solid #1976d2;
+        }
+
+        .example-box h4 {
+            color: #0d47a1;
+            margin-bottom: 10px;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .solution-box {
+            background: linear-gradient(135deg, #c8e6c9, #a5d6a7);
+            padding: 14px;
+            margin-top: 10px;
+            border-radius: 6px;
+            border-left: 5px solid #388e3c;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .highlight {
+            background: #ffecb3;
+            padding: 3px 9px;
+            border-radius: 4px;
+            font-weight: 800;
+            color: #5d4037;
+        }
+
+        .footer {
+            background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+            color: white;
+            text-align: center;
+            padding: 22px;
+            margin-top: 25px;
+            border-radius: 10px;
+            border: 3px solid #e94560;
+        }
+
+        .footer .copyright {
+            font-size: 17px;
+            margin-bottom: 7px;
+            font-weight: 700;
+        }
+
+        .footer .year {
+            font-size: 16px;
+            opacity: 0.95;
+            font-weight: 600;
+        }
+
+        ul { margin-left: 24px; margin-bottom: 10px; }
+        li { margin-bottom: 7px; font-size: 14px; font-weight: 600; }
+
+        .note-box {
+            background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+            padding: 14px;
+            border-radius: 6px;
+            margin: 14px 0;
+            border-left: 5px solid #ef6c00;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .symbol {
+            display: inline-block;
+            background: #fff8e6;
+            padding: 6px 14px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-weight: 800;
+            font-size: 17px;
+            color: #5d4037;
+            margin: 4px;
+            border: 1.5px solid #ffc107;
+        }
+
+        @media (max-width: 768px) {
+            .page { padding: 15mm; max-width: 100%; }
+            .header h1 { font-size: 21px; }
+            .header h2 { font-size: 18px; }
+            .formula-box { font-size: 17px; padding: 14px; }
+            table { font-size: 13px; }
+            th, td { padding: 9px 10px; }
+        }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .page { box-shadow: none; padding: 18mm 22mm; margin: 0; }
+            .lecture { break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page">
+    <div class="header">
+        <h1>⚡ Electrical Circuits ⚡</h1>
+        <h2>الدوائر الكهربائية</h2>
+        <p>Comprehensive Summary by Lectures | ملخص شامل حسب المحاضرات</p>
+    </div>
+
+    <!-- Lecture 1 -->
+    <div class="lecture">
+        <div class="lecture-title">
+            <span class="en">📘 Lecture 1: Fundamental Concepts</span>
+            <span class="ar">المحاضرة الأولى: المفاهيم الأساسية</span>
+        </div>
+
+        <div class="section">
+            <h3>1.1 System of Units | نظام الوحدات</h3>
+            
+            <div class="text-bi">
+                <span class="en">Basic Units in Electrical Engineering:</span>
+                <span class="ar">الوحدات الأساسية في الهندسة الكهربائية:</span>
+            </div>
+
+            <table>
+                <thead><tr><th>Quantity | الكمية</th><th>Unit | الوحدة</th><th>Symbol | الرمز</th></tr></thead>
+                <tbody>
+                    <tr><td>Length | الطول</td><td>meter | متر</td><td class="symbol">m</td></tr>
+                    <tr><td>Mass | الكتلة</td><td>kilogram | كيلوغرام</td><td class="symbol">kg</td></tr>
+                    <tr><td>Time | الزمن</td><td>second | ثانية</td><td class="symbol">s</td></tr>
+                    <tr><td>Electric Current | التيار</td><td>ampere | أمبير</td><td class="symbol">A</td></tr>
+                    <tr><td>Temperature | الحرارة</td><td>kelvin | كلفن</td><td class="symbol">K</td></tr>
+                </tbody>
+            </table>
+
+            <div class="text-bi" style="margin-top:12px">
+                <span class="en">Derived Units:</span>
+                <span class="ar">الوحدات المشتقة:</span>
+            </div>
+            <table>
+                <thead><tr><th>Quantity</th><th>Unit</th><th>Symbol</th></tr></thead>
+                <tbody>
+                    <tr><td>Charge | شحنة</td><td>coulomb | كولوم</td><td class="symbol">C</td></tr>
+                    <tr><td>Voltage | جهد</td><td>volt | فولت</td><td class="symbol">V</td></tr>
+                    <tr><td>Resistance | مقاومة</td><td>ohm | أوم</td><td class="symbol">Ω</td></tr>
+                    <tr><td>Conductance | موصلية</td><td>siemens | سيمنز</td><td class="symbol">S</td></tr>
+                    <tr><td>Inductance | حث</td><td>henry | هنري</td><td class="symbol">H</td></tr>
+                    <tr><td>Capacitance | سعة</td><td>farad | فاراد</td><td class="symbol">F</td></tr>
+                    <tr><td>Power | قدرة</td><td>watt | واط</td><td class="symbol">W</td></tr>
+                    <tr><td>Energy | طاقة</td><td>joule | جول</td><td class="symbol">J</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <h3>1.2 Electric Charge | الشحنة الكهربائية</h3>
+            
+            <div class="text-bi">
+                <span class="en"><strong>Electric Charge (q):</strong> Property of atomic particles, measured in coulombs (C)</span>
+                <span class="ar"><strong>الشحنة الكهربائية (q):</strong> خاصية الجسيمات الذرية، تقاس بالكولوم (C)</span>
+            </div>
+
+            <div class="formula-box">
+                <span class="formula-title">Charge of One Electron</span>
+                e = 1.602 × 10⁻¹⁹ C<br>
+                1 C = 6.242 × 10¹⁸ electrons
+            </div>
+
+            <div class="text-bi">
+                <span class="en"><strong>Types of Charge:</strong></span>
+                <span class="ar"><strong>أنواع الشحنة:</strong></span>
+            </div>
+            <table>
+                <thead><tr><th>Type</th><th>Condition</th><th>Symbol</th></tr></thead>
+                <tbody>
+                    <tr><td>Positive | موجبة</td><td>Protons &gt; Electrons (Np &gt; Ne)</td><td class="symbol">+</td></tr>
+                    <tr><td>Negative | سالبة</td><td>Electrons &gt; Protons (Ne &gt; Np)</td><td class="symbol">−</td></tr>
+                </tbody>
+            </table>
+
+            <div class="note-box">
+                <span class="en">⚠️ Like charges repel • Opposite charges attract</span><br>
+                <span class="ar" style="direction:rtl;display:block;margin-top:5px">⚠️ الشحنات المتشابهة تتنافر • المختلفة تتجاذب</span>
+            </div>
+
+            <div class="formula-box">
+                <span class="formula-title">Charge Calculation</span>
+                Q = I × t<br>
+                <span style="font-size:16px;font-weight:600">Q: charge(C), I: current(A), t: time(s)</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>1.3 Electric Current | التيار الكهربائي</h3>
+            
+            <div class="text-bi">
+                <span class="en"><strong>Current:</strong> Rate of flow of electric charge</span>
+                <span class="ar"><strong>التيار:</strong> معدل تدفق الشحنة الكهربائية</span>
+            </div>
+
+            <div class="formula-box">
+                i = dq/dt &nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp; 1 A = 1 C/s
+            </div>
+
+            <table>
+                <thead><tr><th>Type</th><th>Description</th><th>Symbol</th></tr></thead>
+                <tbody>
+                    <tr><td>DC | مستمر</td><td>Constant with time | ثابت مع الزمن</td><td>DC</td></tr>
+                    <tr><td>AC | متردد</td><td>Varies sinusoidally | متغير جيبيًا</td><td>AC</td></tr>
+                </tbody>
+            </table>
+
+            <div class="example-box">
+                <h4>Example 1 | مثال 1</h4>
+                <div class="text-bi">
+                    <span class="en">Current = 5A. Find electrons passing in 1 minute.</span>
+                    <span class="ar">تيار = 5 أمبير. أوجد عدد الإلكترونات في دقيقة واحدة.</span>
+                </div>
+                <div class="solution-box">
+                    Q = 5A × 60s = 300 C<br>
+                    Electrons = 300 ÷ (1.602×10⁻¹⁹) = 1.87 × 10²¹ electrons
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>1.4 Voltage | الجهد الكهربائي</h3>
+            
+            <div class="text-bi">
+                <span class="en"><strong>Voltage:</strong> Energy required to move a unit charge through an element</span>
+                <span class="ar"><strong>الجهد:</strong> الطاقة اللازمة لتحريك وحدة الشحنة عبر عنصر</span>
+            </div>
+
+            <div class="formula-box">
+                <span class="formula-title">Voltage Formula</span>
+                v = dw/dq &nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp; 1 V = 1 J/C
+            </div>
+
+            <div class="text-bi">
+                <span class="en"><strong>Voltage Polarity:</strong></span>
+                <span class="ar"><strong>قطبية الجهد:</strong></span>
+            </div>
+            <ul>
+                <li><span class="en">v<sub>ab</sub> &gt; 0: Potential at a is higher than b</span><span class="ar" style="direction:rtl;display:block">الجهد عند a أعلى من b</span></li>
+                <li><span class="en">v<sub>ab</sub> &lt; 0: Potential at a is lower than b</span><span class="ar" style="direction:rtl;display:block">الجهد عند a أقل من b</span></li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h3>1.5 Power and Energy | القدرة والطاقة</h3>
+            
+            <div class="text-bi">
+                <span class="en"><strong>Power:</strong> Time rate of expending energy, unit: watt (W)</span>
+                <span class="ar"><strong>القدرة:</strong> معدل استهلاك الطاقة مع الزمن، الوحدة: واط (W)</span>
+            </div>
+
+            <div class="text-bi">
+                <span class="en"><strong>Energy:</strong> Capacity to do work, unit: joule (J)</span>
+                <span class="ar"><strong>الطاقة:</strong> القدرة على إنجاز شغل، الوحدة: جول (J)</span>
+            </div>
+
+            <div class="formula-box">
+                <span class="formula-title">Power & Energy Formulas</span>
+                P = v × i = i²R = v²/R<br>
+                W = ∫ P dt = ∫ v·i dt
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>1.6 Circuit Elements | عناصر الدائرة</h3>
+            
+            <div class="text-bi">
+                <span class="en"><strong>Active Elements:</strong> Generate energy (voltage/current sources)</span>
+                <span class="ar"><strong>العناصر الفعالة:</strong> تولد الطاقة (مصادر الجهد/التيار)</span>
+            </div>
+
+            <div class="text-bi">
+                <span class="en"><strong>Passive Elements:</strong> Consume energy (resistors, capacitors, inductors)</span>
+                <span class="ar"><strong>العناصر غير الفعالة:</strong> تستهلك الطاقة (المقاومات، المكثفات، المحاثات)</span>
+            </div>
+
+            <div class="circuit-box">
+                <svg width="450" height="140" class="circuit-svg">
+                    <circle cx="60" cy="70" r="22" fill="none" stroke="#0f3460" stroke-width="2.5"/>
+                    <line x1="60" y1="48" x2="60" y2="60" stroke="#0f3460" stroke-width="3.5"/>
+                    <line x1="60" y1="80" x2="60" y2="92" stroke="#0f3460" stroke-width="3.5"/>
+                    <text x="60" y="43" text-anchor="middle" font-weight="bold" font-size="14">V</text>
+                    <text x="60" y="125" text-anchor="middle" font-size="11">Voltage Source</text>
+                    
+                    <polyline points="150,70 155,60 165,80 175,60 185,80 195,60 205,80 210,70" fill="none" stroke="#0f3460" stroke-width="2.5"/>
+                    <text x="180" y="55" text-anchor="middle" font-weight="bold" font-size="14">R</text>
+                    <text x="180" y="125" text-anchor="middle" font-size="11">Resistor</text>
+                    
+                    <circle cx="300" cy="70" r="22" fill="none" stroke="#0f3460" stroke-width="2.5"/>
+                    <line x1="300" y1="85" x2="300" y2="55" stroke="#0f3460" stroke-width="2" marker-end="url(#arrow)"/>
+                    <text x="300" y="50" text-anchor="middle" font-weight="bold" font-size="14">I</text>
+                    <text x="300" y="125" text-anchor="middle" font-size="11">Current Source</text>
+                    
+                    <circle cx="400" cy="70" r="22" fill="none" stroke="#0f3460" stroke-width="2.5"/>
+                    <line x1="390" y1="70" x2="410" y2="70" stroke="#0f3460" stroke-width="2"/>
+                    <text x="400" y="50" text-anchor="middle" font-weight="bold" font-size="14">◇</text>
+                    <text x="400" y="125" text-anchor="middle" font-size="11">Dependent Source</text>
+                    
+                    <defs>
+                        <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                            <polygon points="0 0, 10 3, 0 6" fill="#0f3460"/>
+                        </marker>
+                    </defs>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lecture 2 -->
+    <div class="lecture">
+        <div class="lecture-title">
+            <span class="en">📘 Lecture 2: Resistance & Ohm's Law</span>
+            <span class="ar">المحاضرة الثانية: المقاومة وقانون أوم</span>
+        </div>
+
+        <div class="section">
+            <h3>2.1 Resistance | المقاومة</h3>
+            
+            <div class="text-bi">
+                <span class="en"><strong>Resistance (R):</strong> Ability to oppose current flow, unit: ohm (Ω)</span>
+                <span class="ar"><strong>المقاومة (R):</strong> قدرة المادة على معارضة التيار، الوحدة: أوم (Ω)</span>
+            </div>
+
+            <div class="formula-box">
+                <span class="formula-title">Resistance Formula</span>
+                R = ρ × (L / A)<br>
+                <span style="font-size:15px">ρ: resistivity(Ω·m), L: length(m), A: area(m²)</span>
+            </div>
+
+            <table>
+                <thead><tr><th>Material</th><th>Resistivity ρ (Ω·m)</th><th>Type</th></tr></thead>
+                <tbody>
+                    <tr><td>Silver | فضة</td><td>1.54 × 10⁻⁸</td><td>Conductor | موصل</td></tr>
+                    <tr><td>Copper | نحاس</td><td>1.72 × 10⁻⁸</td><td>Conductor | موصل</td></tr>
+                    <tr><td>Aluminum | ألومنيوم</td><td>2.80 × 10⁻⁸</td><td>Conductor | موصل</td></tr>
+                    <tr><td>Carbon | كربون</td><td>4.00 × 10⁻⁵</td><td>Semiconductor | شبه موصل</td></tr>
+                    <tr><td>Glass | زجاج</td><td>10¹²</td><td>Insulator | عازل</td></tr>
+                </tbody>
+            </table>
+
+            <div class="example-box">
+                <h4>Example | مثال</h4>
+                <div class="text-bi">
+                    <span class="en">Find resistance of 30m copper wire, diameter 0.5mm at 20°C (ρ = 1.72×10⁻⁸ Ω·m)</span>
+                    <span class="ar">أوجد مقاومة سلك نحاس طوله 30م، قطره 0.5مم عند 20°م</span>
+                </div>
+                <div class="solution-box">
+                    A = π × r² = π × (0.25×10⁻³)² = 1.96×10⁻⁷ m²<br>
+                    R = ρ × L / A = (1.72×10⁻⁸ × 30) / (1.96×10⁻⁷) = <strong>2.63 Ω</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>2.2 Temperature Effect on Resistance | تأثير الحرارة على المقاومة</h3>
+            
+            <div class="formula-box">
+                <span class="formula-title">Temperature Formula</span>
+                R₂ = R₁ [1 + α(T₂ - T₁)]<br>
+                <span style="font-size:15px">α: temperature coefficient | معامل الحرارة</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>2.3 Ohm's Law | قانون أوم</h3>
+            
+            <div class="text-bi">
+                <span class="en"><strong>Ohm's Law:</strong> Voltage across resistor is proportional to current through it</span>
+                <span class="ar"><strong>قانون أوم:</strong> الجهد عبر المقاومة يتناسب طردياً مع التيار المار فيها</span>
+            </div>
+
+            <div class="formula-box">
+                <span class="formula-title">Ohm's Law</span>
+                V = I × R &nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp; I = V/R &nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp; R = V/I
+            </div>
+
+            <div class="circuit-box">
+                <svg width="400" height="120" class="circuit-svg">
+                    <line x1="30" y1="60" x2="70" y2="60" stroke="#0f3460" stroke-width="3"/>
+                    <circle cx="70" cy="60" r="20" fill="none" stroke="#0f3460" stroke-width="2.5"/>
+                    <line x1="70" y1="40" x2="70" y2="52" stroke="#0f3460" stroke-width="3.5"/>
+                    <line x1="70" y1="68" x2="70" y2="80" stroke="#0f3460" stroke-width="3.5"/>
+                    <text x="70" y="35" text-anchor="middle" font-weight="bold" font-size="14">V</text>
+                    <line x1="90" y1="60" x2="140" y2="60" stroke="#0f3460" stroke-width="3"/>
+                    <polyline points="140,60 145,50 155,70 165,50 175,70 185,50 195,70 200,60" fill="none" stroke="#0f3460" stroke-width="2.5"/>
+                    <text x="170" y="45" text-anchor="middle" font-weight="bold" font-size="14">R</text>
+                    <line x1="200" y1="60" x2="320" y2="60" stroke="#0f3460" stroke-width="3"/>
+                    <line x1="320" y1="60" x2="320" y2="95" stroke="#0f3460" stroke-width="3"/>
+                    <line x1="320" y1="95" x2="30" y2="95" stroke="#0f3460" stroke-width="3"/>
+                    <line x1="30" y1="95" x2="30" y2="60" stroke="#0f3460" stroke-width="3"/>
+                    <polygon points="115,55 125,60 115,65" fill="#0f3460"/>
+                    <text x="115" y="52" font-weight="bold" font-size="12">I</text>
+                </svg>
+                <p style="margin-top:10px;font-weight:700;color:#0f3460">V = I × R</p>
+            </div>
+
+            <div class="text-bi">
+                <span class="en"><strong>Special Cases:</strong></span>
+                <span class="ar"><strong>حالات خاصة:</strong></span>
+            </div>
+            <table>
+                <thead><tr><th>Case</th><th>Resistance</th><th>Voltage</th><th>Current</th></tr></thead>
+                <tbody>
+                    <tr><td>Short Circuit | دائرة قصيرة</td><td>R = 0</td><td>V = 0</td><td>I = Maximum</td></tr>
+                    <tr><td>Open Circuit | دائرة مفتوحة</td><td>R = ∞</td><td>V = Source</td><td>I = 0</td></tr>
+                </tbody>
+            </table>
+
+            <div class="formula-box">
+                <span class="formula-title">Conductance | الموصلية</span>
+                G = 1/R &nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp; Unit: Siemens (S)
+            </div>
+
+            <div class="formula-box">
+                <span class="formula-title">Power in Resistor</span>
+                P = V × I = I²R = V²/R
+            </div>
+        </div>
+    </div>
+
+    <!-- Lecture 3 -->
+    <div class="lecture">
+        <div class="lecture-title">
+            <span class="en">📘 Lecture 3: Kirchhoff's Laws</span>
+            <span class="ar">المحاضرة الثالثة: قوانين كيرشوف</span>
+        </div>
+
+        <div class="section">
+            <h3>3.1 Nodes, Branches, and Loops | العقد، الفروع، والحلقات</h3>
+            
+            <div class="text-bi">
+                <span class="en"><strong>Branch:</strong> Single element (voltage source, resistor, etc.)</span>
+                <span class="ar"><strong>الفرع:</strong> عنصر واحد (مصدر جهد، مقاومة، إلخ)</span>
+            </div>
+
+            <div class="text-bi">
+                <span class="en"><strong>Node:</strong> Point of connection between two or more branches</span>
+                <span class="ar"><strong>العقدة:</strong> نقطة اتصال بين فرعين أو أكثر</span>
+            </div>
+
+            <div class="text-bi">
+                <span class="en"><strong>Loop:</strong> Any closed path in a circuit</span>
+                <span class="ar"><strong>الحلقة:</strong> أي مسار مغلق في الدائرة</span>
+            </div>
+
+            <div class="formula-box">
+                <span class="formula-title">Network Topology Theorem</span>
+                b = l + n - 1<br>
+                <span style="font-size:15px">b: branches, n: nodes, l: independent loops</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>3.2 KCL - Current Law | قانون كيرشوف للتيار</h3>
+            
+            <div class="text-bi">
+                <span class="en"><strong>KCL:</strong> Sum of currents at a node = 0</span>
+                <span class="ar"><strong>KCL:</strong> المجموع الجبري للتيارات عند عقدة = صفر</span>
+            </div>
+
+            <div class="formula-box">
+                Σ I<sub>entering</sub> = Σ I<sub>leaving</sub> &nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp; Σ I = 0
+            </div>
+
+            <div class="circuit-box">
+                <svg width="280" height="240" class="circuit-svg">
+                    <circle cx="140" cy="120" r="9" fill="#0f3460"/>
+                    <line x1="40" y1="120" x2="131" y2="120" stroke="#0f3460" stroke-width="2.5"/>
+                    <polygon points="123,115 133,120 123,125" fill="#0f3460"/>
+                    <text x="85" y="115" font-weight="bold">I₁</text>
+                    <line x1="140" y1="50" x2="140" y2="111" stroke="#0f3460" stroke-width="2.5"/>
+                    <polygon points="135,60 140,50 145,60" fill="#0f3460"/>
+                    <text x="155" y="85" font-weight="bold">I₂</text>
+                    <line x1="149" y1="120" x2="240" y2="120" stroke="#0f3460" stroke-width="2.5"/>
+                    <polygon points="230,115 240,120 230,125" fill="#0f3460"/>
+                    <text x="195" y="115" font-weight="bold">I₃</text>
+                    <line x1="140" y1="129" x2="140" y2="190" stroke="#0f3460" stroke-width="2.5"/>
+                    <polygon points="135,180 140,190 145,180" fill="#0f3460"/>
+                    <text x="155" y="165" font-weight="bold">I₄</text>
+                    <text x="140" y="230" text-anchor="middle" font-weight="bold">I₁ + I₂ = I₃ + I₄</text>
+                </svg>
+            </div>
+
+            <div class="example-box">
+                <h4>Example | مثال</h4>
+                <div class="text-bi">
+                    <span class="en">Given: I₁=3A, I₂=2A, I₃=4A. Find I₄ if I₁ + I₂ = I₃ + I₄</span>
+                    <span class="ar">المعطيات: I₁=3A, I₂=2A, I₃=4A. أوجد I₄</span>
+                </div>
+                <div class="solution-box">
+                    3 + 2 = 4 + I₄<br>
+                    5 = 4 + I₄<br>
+                    I₄ = <strong>1 A</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>3.3 KVL - Voltage Law | قانون كيرشوف للجهد</h3>
+            
+            <div class="text-bi">
+                <span class="en"><strong>KVL:</strong> Sum of voltages around a loop = 0</span>
+                <span class="ar"><strong>KVL:</strong> المجموع الجبري للجهود حول حلقة مغلقة = صفر</span>
+            </div>
+
+            <div class="formula-box">
+                Σ V = 0
+            </div>
+
+            <div class="example-box">
+                <h4>Example | مثال</h4>
+                <div class="text-bi">
+                    <span class="en">Series circuit: V=20V, R₁=2Ω, R₂=3Ω, R₃=5Ω. Find I.</span>
+                    <span class="ar">دائرة متسلسلة: V=20V, R₁=2Ω, R₂=3Ω, R₃=5Ω. أوجد I.</span>
+                </div>
+                <div class="solution-box">
+                    KVL: V − I·R₁ − I·R₂ − I·R₃ = 0<br>
+                    20 = I(2+3+5) → I = 20/10 = <strong>2 A</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lecture 4 -->
+    <div class="lecture">
+        <div class="lecture-title">
+            <span class="en">📘 Lecture 4: Series Resistors & Voltage Division</span>
+            <span class="ar">المحاضرة الرابعة: المقاومات المتسلسلة وتقسيم الجهد</span>
+        </div>
+
+        <div class="section">
+            <h3>4.1 Series Resistors | المقاومات على التوالي</h3>
+            
+            <div class="text-bi">
+                <span class="en"><strong>Series Connection:</strong> Same current flows through all resistors</span>
+                <span class="ar"><strong>التوصيل على التوالي:</strong> نفس التيار يمر عبر جميع المقاومات</span>
+            </div>
+
+            <div class="formula-box">
+                <span class="formula-title">Total Resistance</span>
+                R<sub>T</sub> = R₁ + R₂ + R₃ + ... + R<sub>N</sub><br><br>
+                For N equal resistors:<br>
+                R<sub>T</sub> = N × R
+            </div>
+
+            <div class="circuit-box">
+                <svg width="500" height="130" class="circuit-svg">
+                    <line x1="40" y1="65" x2="80" y2="65" stroke="#0f3460" stroke-width="3"/>
+                    <circle cx="80" cy="65" r="20" fill="none" stroke="#0f3460" stroke-width="2.5"/>
+                    <line x1="80" y1="45" x2="80" y2="55" stroke="#0f3460" stroke-width="3.5"/>
+                    <line x1="80" y1="75" x2="80" y2="85" stroke="#0f3460" stroke-width="3.5"/>
+                    <text x="80" y="40" text-anchor="middle" font-weight="bold" font-size="14">V</text>
+                    <line x1="100" y1="65" x2="140" y2="65" stroke="#0f3460" stroke-width="3"/>
+                    <polyline points="140,65 145,55 155,75 165,55 175,75 185,55 195,75 200,65" fill="none" stroke="#0f3460" stroke-width="2.5"/>
+                    <text x="170" y="50" text-anchor="middle" font-weight="bold" font-size="14">R₁</text>
+                    <line x1="200" y1="65" x2="240" y2="65" stroke="#0f3460" stroke-width="3"/>
+                    <polyline points="240,65 245,55 255,75 265,55 275,75 285,55 295,75 300,65" fill="none" stroke="#0f3460" stroke-width="2.5"/>
+                    <text x="270" y="50" text-anchor="middle" font-weight="bold" font-size="14">R₂</text>
+                    <line x1="300" y1="65" x2="340" y2="65" stroke="#0f3460" stroke-width="3"/>
+                    <polyline points="340,65 345,55 355,75 365,55 375,75 385,55 395,75 400,65" fill="none" stroke="#0f3460" stroke-width="2.5"/>
+                    <text x="370" y="50" text-anchor="middle" font-weight="bold" font-size="14">R₃</text>
+                    <line x1="400" y1="65" x2="460" y2="65" stroke="#0f3460" stroke-width="3"/>
+                    <line x1="460" y1="65" x2="460" y2="100" stroke="#0f3460" stroke-width="3"/>
+                    <line x1="460" y1="100" x2="40" y2="100" stroke="#0f3460" stroke-width="3"/>
+                    <line x1="40" y1="100" x2="40" y2="65" stroke="#0f3460" stroke-width="3"/>
+                    <polygon points="120,60 130,65 120,70" fill="#0f3460"/>
+                    <text x="120" y="57" font-weight="bold" font-size="11">I</text>
+                    <text x="250" y="125" text-anchor="middle" font-weight="bold" font-size="12">Same current I through all resistors</text>
+                </svg>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>4.2 Voltage Divider Rule (VDR) | قاعدة مقسم الجهد</h3>
+            
+            <div class="text-bi">
+                <span class="en"><strong>VDR:</strong> Voltage across any resistor in series is proportional to its resistance</span>
+                <span class="ar"><strong>قاعدة مقسم الجهد:</strong> الجهد عبر أي مقاومة على التوالي يتناسب مع مقاومتها</span>
+            </div>
+
+            <div class="formula-box">
+                <span class="formula-title">Voltage Divider</span>
+                V<sub>x</sub> = V × (R<sub>x</sub> / R<sub>T</sub>)<br><br>
+                For two resistors:<br>
+                V₁ = V × [R₁/(R₁+R₂)] &nbsp;&nbsp; V₂ = V × [R₂/(R₁+R₂)]
+            </div>
+
+            <div class="example-box">
+                <h4>Example | مثال</h4>
+                <div class="text-bi">
+                    <span class="en">V=20V, R₁=2Ω, R₂=1Ω, R₃=5Ω. Find V₁, V₂, V₃.</span>
+                    <span class="ar">V=20V, R₁=2Ω, R₂=1Ω, R₃=5Ω. أوجد الجهود.</span>
+                </div>
+                <div class="solution-box">
+                    R<sub>T</sub> = 2+1+5 = 8Ω<br>
+                    V₁ = 20×(2/8) = 5V &nbsp;|&nbsp; V₂ = 20×(1/8) = 2.5V &nbsp;|&nbsp; V₃ = 20×(5/8) = 12.5V<br>
+                    ✓ Check: 5 + 2.5 + 12.5 = 20V
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>Example 2 | مثال 2</h4>
+                <div class="text-bi">
+                    <span class="en">Find total resistance, source current, voltages, and power for: V=20V, R₁=2Ω, R₂=1Ω, R₃=5Ω</span>
+                    <span class="ar">أوجد المقاومة الكلية، تيار المصدر، الجهود، والقدرة</span>
+                </div>
+                <div class="solution-box">
+                    a) R<sub>T</sub> = 2+1+5 = 8Ω<br>
+                    b) I = V/R<sub>T</sub> = 20/8 = 2.5A<br>
+                    c) V₁=5V, V₂=2.5V, V₃=12.5V<br>
+                    d) P₁=12.5W, P₂=6.25W, P₃=31.25W<br>
+                    e) P<sub>source</sub> = 20×2.5 = 50W = P₁+P₂+P₃ ✓
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lecture 5 -->
+    <div class="lecture">
+        <div class="lecture-title">
+            <span class="en">📘 Lecture 5: Parallel Resistors & Current Division</span>
+            <span class="ar">المحاضرة الخامسة: المقاومات المتوازية وتقسيم التيار</span>
+        </div>
+
+        <div class="section">
+            <h3>5.1 Parallel Resistors | المقاومات على التوازي</h3>
+            
+            <div class="text-bi">
+                <span class="en"><strong>Parallel Connection:</strong> Same voltage across all resistors</span>
+                <span class="ar"><strong>التوصيل على التوازي:</strong> نفس الجهد عبر جميع المقاومات</span>
+            </div>
+
+            <div class="formula-box">
+                <span class="formula-title">Total Resistance</span>
+                1/R<sub>T</sub> = 1/R₁ + 1/R₂ + ... + 1/R<sub>N</sub><br><br>
+                For two resistors:<br>
+                R<sub>T</sub> = (R₁ × R₂) / (R₁ + R₂)
+            </div>
+
+            <div class="circuit-box">
+                <svg width="450" height="260" class="circuit-svg">
+                    <line x1="40" y1="130" x2="80" y2="130" stroke="#0f3460" stroke-width="3"/>
+                    <circle cx="80" cy="130" r="20" fill="none" stroke="#0f3460" stroke-width="2.5"/>
+                    <line x1="80" y1="110" x2="80" y2="120" stroke="#0f3460" stroke-width="3.5"/>
+                    <line x1="80" y1="140" x2="80" y2="150" stroke="#0f3460" stroke-width="3.5"/>
+                    <text x="80" y="105" text-anchor="middle" font-weight="bold" font-size="14">V</text>
+                    <line x1="100" y1="130" x2="140" y2="130" stroke="#0f3460" stroke-width="3"/>
+                    <line x1="140" y1="50" x2="140" y2="210" stroke="#0f3460" stroke-width="3"/>
+                    
+                    <line x1="140" y1="50" x2="180" y2="50" stroke="#0f3460" stroke-width="3"/>
+                    <polyline points="180,50 185,40 195,60 205,40 215,60 225,40 235,60 240,50" fill="none" stroke="#0f3460" stroke-width="2.5"/>
+                    <line x1="240" y1="50" x2="300" y2="50" stroke="#0f3460" stroke-width="3"/>
+                    <line x1="300" y1="50" x2="300" y2="210" stroke="#0f3460" stroke-width="3"/>
+                    <text x="210" y="35" text-anchor="middle" font-weight="bold" font-size="14">R₁</text>
+                    
+                    <line x1="140" y1="130" x2="180" y2="130" stroke="#0f3460" stroke-width="3"/>
+                    <polyline points="180,130 185,120 195,140 205,120 215,140 225,120 235,140 240,130" fill="none" stroke="#0f3460" stroke-width="2.5"/>
+                    <line x1="240" y1="130" x2="300" y2="130" stroke="#0f3460" stroke-width="3"/>
+                    <line x1="300" y1="130" x2="300" y2="210" stroke="#0f3460" stroke-width="3"/>
+                    <text x="210" y="115" text-anchor="middle" font-weight="bold" font-size="14">R₂</text>
+                    
+                    <line x1="140" y1="210" x2="180" y2="210" stroke="#0f3460" stroke-width="3"/>
+                    <polyline points="180,210 185,200 195,220 205,200 215,220 225,200 235,220 240,210" fill="none" stroke="#0f3460" stroke-width="2.5"/>
+                    <line x1="240" y1="210" x2="300" y2="210" stroke="#0f3460" stroke-width="3"/>
+                    <text x="210" y="195" text-anchor="middle" font-weight="bold" font-size="14">R₃</text>
+                    
+                    <line x1="300" y1="210" x2="400" y2="210" stroke="#0f3460" stroke-width="3"/>
+                    <line x1="400" y1="210" x2="400" y2="130" stroke="#0f3460" stroke-width="3"/>
+                    <line x1="400" y1="130" x2="40" y2="130" stroke="#0f3460" stroke-width="3"/>
+                    
+                    <text x="220" y="255" text-anchor="middle" font-weight="bold" font-size="12">Same voltage V across all resistors</text>
+                </svg>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>5.2 Current Divider Rule (CDR) | قاعدة مقسم التيار</h3>
+            
+            <div class="text-bi">
+                <span class="en"><strong>CDR:</strong> Current through any branch in parallel is inversely proportional to its resistance</span>
+                <span class="ar"><strong>قاعدة مقسم التيار:</strong> التيار عبر أي فرع على التوازي يتناسب عكسياً مع مقاومتها</span>
+            </div>
+
+            <div class="formula-box">
+                <span class="formula-title">Current Divider</span>
+                For two resistors:<br>
+                I₁ = I<sub>T</sub> × [R₂/(R₁+R₂)] &nbsp;&nbsp; I₂ = I<sub>T</sub> × [R₁/(R₁+R₂)]<br><br>
+                General formula:<br>
+                I<sub>x</sub> = I<sub>T</sub> × (R<sub>T</sub> / R<sub>x</sub>)
+            </div>
+
+            <div class="example-box">
+                <h4>Example 1 | مثال 1</h4>
+                <div class="text-bi">
+                    <span class="en">I<sub>T</sub>=6A, R₁=4kΩ, R₂=8kΩ. Find I₁ and I₂.</span>
+                    <span class="ar">I<sub>T</sub>=6A, R₁=4kΩ, R₂=8kΩ. أوجد I₁ و I₂.</span>
+                </div>
+                <div class="solution-box">
+                    I₁ = 6 × [8/(4+8)] = 6 × ⅔ = <strong>4 A</strong><br>
+                    I₂ = 6 × [4/(4+8)] = 6 × ⅓ = <strong>2 A</strong><br>
+                    ✓ Check: 4A + 2A = 6A
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>Example 2 | مثال 2</h4>
+                <div class="text-bi">
+                    <span class="en">For parallel network: V=27V, R₁=9Ω, R₂=18Ω. Find R<sub>T</sub>, I<sub>S</sub>, I₁, I₂, and power.</span>
+                    <span class="ar">لدائرة متوازية: V=27V, R₁=9Ω, R₂=18Ω. أوجد المقاومة الكلية والتيارات والقدرة.</span>
+                </div>
+                <div class="solution-box">
+                    a) R<sub>T</sub> = (9×18)/(9+18) = 162/27 = 6Ω<br>
+                    b) I<sub>S</sub> = V/R<sub>T</sub> = 27/6 = 4.5A<br>
+                    c) I₁ = 27/9 = 3A, I₂ = 27/18 = 1.5A ✓ (3+1.5=4.5A)<br>
+                    d) P₁ = 27×3 = 81W, P₂ = 27×1.5 = 40.5W<br>
+                    e) P<sub>source</sub> = 27×4.5 = 121.5W = 81+40.5 ✓
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>5.3 Conductance | الموصلية</h3>
+            
+            <div class="text-bi">
+                <span class="en"><strong>Conductance (G):</strong> Reciprocal of resistance: G = 1/R</span>
+                <span class="ar"><strong>الموصلية (G):</strong> مقلوب المقاومة: G = 1/R</span>
+            </div>
+
+            <div class="formula-box">
+                <span class="formula-title">Conductance Formulas</span>
+                Series Conductance:<br>
+                1/G<sub>T</sub> = 1/G₁ + 1/G₂ + ...<br><br>
+                Parallel Conductance:<br>
+                G<sub>T</sub> = G₁ + G₂ + G₃ + ...
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="copyright">
+            ⚡ Programmed & Formatted by: Ali Adnan<br>
+            تم البرمجة والتنسيق بواسطة: علي عدنان
+        </div>
+        <div class="year">© 2026 — All Rights Reserved | جميع الحقوق محفوظة</div>
+    </div>
+</div>
+
+</body>
+</html>
